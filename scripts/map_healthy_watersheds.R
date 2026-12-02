@@ -43,7 +43,7 @@ mapviewOptions(fgb=TRUE)
 # Get Data ----------------------------------------------------------------
 
 # read
-hw_df <- read_geoparquet_sf("data_raw/healthy_watershed_2013.parquet")
+hw_df <- st_read_parquet("data_raw/healthy_watershed_2013.parquet")
 
 # regions
 table(hw_df$PSARegion)
@@ -145,7 +145,7 @@ mapview(hw_df_cropped, zcol="CA_MMIs_wMod_csv_NormWatershedVulnerability") # che
      # Set the out-of-bounds ("oob") rule to squish out-of-bounds values to the nearest limit
      oob = scales::squish) +
    geom_sf(data=circle_buff, fill=NA, col="black", linewidth=1.5)+
-   coord_sf(expand = 0.01) +
+   coord_sf(expand = TRUE) +
    theme_void()
  )
 
